@@ -11,6 +11,10 @@
   transition: var(--theme-transition);
 }
 
+body {
+  background-color: var(--theme-color-body);
+}
+
 #content {
   min-height: 100vh;
 }

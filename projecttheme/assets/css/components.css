@@ -123,6 +123,118 @@
   color: white;
 }
 
+/*** Reservieren Platz ***/
+
+.reservieren-platz {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  overflow: hidden;
+  background: #fff;
+}
+
+.reservieren-platz__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  max-width: none;
+  min-height: 100%;
+  padding: 6.4rem;
+  background: #fce9f3;
+  color: var(--theme-color-secondary);
+}
+
+.reservieren-platz__kicker {
+  margin: 0 0 1.6rem;
+  font-family: var(--theme-font-heading);
+  font-size: clamp(1.6rem, 1.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reservieren-platz__title {
+  max-width: 12ch;
+  margin: 0 0 2.4rem;
+  font-size: clamp(3.2rem, 4.2vw, 5.6rem);
+  line-height: 1.05;
+}
+
+.reservieren-platz__text {
+  max-width: 52rem;
+  margin: 0 0 3rem;
+  font-size: clamp(1.5rem, 1.4vw, 1.9rem);
+  line-height: 1.55;
+}
+
+.reservieren-platz__text p:last-child {
+  margin-bottom: 0;
+}
+
+.reservieren-platz__cta {
+  align-self: flex-start;
+}
+
+.reservieren-platz__media {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  aspect-ratio: 9 / 5;
+  align-self: stretch;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+}
+
+.reservieren-platz__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+}
+
+@media (max-width: 991.98px) {
+  .reservieren-platz {
+    grid-template-columns: 1fr;
+  }
+
+  .reservieren-platz__content {
+    max-width: none;
+    padding: clamp(3rem, 8vw, 6.4rem);
+  }
+
+  .reservieren-platz__media {
+    height: auto;
+    aspect-ratio: 9 / 5;
+  }
+
+  .reservieren-platz__title {
+    max-width: 16ch;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .reservieren-platz__content {
+    padding: 2.4rem 2rem;
+  }
+
+  .reservieren-platz__kicker {
+    margin-bottom: 1.6rem;
+  }
+
+  .reservieren-platz__title {
+    margin-bottom: 1.6rem;
+  }
+
+  .reservieren-platz__text {
+    margin-bottom: 2.4rem;
+  }
+
+}
+
 
 /*** Image Slider ***/
 
