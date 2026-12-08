@@ -11,10 +11,11 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
 while (have_rows('page_modules')) : the_row();
 
   // Section-Optionen 
+  $layout = get_row_layout();
   $opts = [
-    'name'       => get_row_layout(),
+    'name'       => $layout,
     'container'  => get_sub_field('container') ?: 'container-lg',
-    'padding_y'  => get_sub_field('padding_y') ?: 'py-5',
+    'padding_y'  => $layout === 'home' ? '' : (get_sub_field('padding_y') ?: 'py-5'),
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
@@ -38,6 +39,9 @@ while (have_rows('page_modules')) : the_row();
 
     case 'image_link_card':
       get_template_part('template-parts/flex/layout', 'image-link-card'); break;
+
+    case 'kachel_web':
+      get_template_part('template-parts/flex/layout', 'kachel-web'); break;
 
     case 'home':
       get_template_part('template-parts/flex/layout', 'home'); break;
@@ -77,6 +81,9 @@ while (have_rows('page_modules')) : the_row();
 
     case 'akkordeon':
       get_template_part('template-parts/flex/layout', 'akkordeon'); break;
+
+    case 'accordion':
+      get_template_part('template-parts/flex/layout', 'accordion'); break;
 
     case 'breaker':
       get_template_part('template-parts/flex/layout', 'breaker'); break;
