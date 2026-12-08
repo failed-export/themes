@@ -9,8 +9,22 @@
 
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<div id="page" class="site">
-
+  <?php
+  $has_home = false;
+  if (function_exists('get_field')) {
+    $page_modules = get_field('page_modules', get_queried_object_id());
+    if (is_array($page_modules)) {
+      foreach ($page_modules as $page_module) {
+        if (is_array($page_module) && ($page_module['acf_fc_layout'] ?? '') === 'home') {
+          $has_home = true;
+          break;
+        }
+      }
+    }
+  }
+  ?>
+<div id="page" class="site<?php echo $has_home ? ' home-site' : ''; ?>">
+  <?php if (!$has_home) : ?>
   <header id="masthead" class="site-header">
     <div class="site-branding">
       <?php get_template_part( 'template-parts/components/logo' ); ?>
@@ -23,6 +37,8 @@
           type="button"
           aria-controls="menu-main"
           aria-expanded="false"
+          aria-label="<?php esc_attr_e( 'Menü öffnen', 'textdomaintomodify' ); ?>"
+          data-close-label="<?php esc_attr_e( 'Menü schließen', 'textdomaintomodify' ); ?>"
         >
           <span class="menu-toggle-label"><?php esc_html_e( 'Menu', 'textdomaintomodify' ); ?></span>
           <span class="menu-toggle-icon" aria-hidden="true">
@@ -43,5 +59,6 @@
         ?>
     </nav><!-- #site-navigation -->
   </header><!-- #masthead -->
+  <?php endif; ?>
 
   <div id="content" class="site-content">

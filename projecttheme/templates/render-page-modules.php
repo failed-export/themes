@@ -36,6 +36,12 @@ while (have_rows('page_modules')) : the_row();
     case 'hero':
       get_template_part('template-parts/flex/layout', 'hero'); break;
 
+    case 'image_link_card':
+      get_template_part('template-parts/flex/layout', 'image-link-card'); break;
+
+    case 'home':
+      get_template_part('template-parts/flex/layout', 'home'); break;
+
     case 'intro':
       get_template_part('template-parts/flex/layout', 'intro'); break;
 

@@ -2,19 +2,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const navigation = document.querySelector('#site-navigation');
   const toggle = navigation?.querySelector('.menu-toggle');
   const menu = navigation?.querySelector('.main-menu-container');
+  const homeHeader = navigation?.closest('.header-home');
 
   if (!navigation || !toggle || !menu) {
     return;
   }
 
+  const openLabel = toggle.getAttribute('aria-label');
+  const closeLabel = toggle.dataset.closeLabel;
+
+  const setMenuOpen = (isOpen) => {
+    navigation.classList.toggle('is-open', isOpen);
+    homeHeader?.classList.toggle('menu-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+  };
+
   const closeMenu = () => {
-    navigation.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
   };
 
   toggle.addEventListener('click', () => {
-    const isOpen = navigation.classList.toggle('is-open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
+    setMenuOpen(!navigation.classList.contains('is-open'));
   });
 
   menu.querySelectorAll('a').forEach((link) => {

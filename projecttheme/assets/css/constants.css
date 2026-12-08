@@ -5,7 +5,8 @@
  */
 :root {
   --theme-color-primary:rgba(66, 36, 58, 1);
-  --theme-color-secondary: rgba(237, 222, 233, 1);
+  --theme-color-secondary: rgb(14, 13, 13);
+  --theme-color-tertiary: rgba(237, 222, 233, 1);
   --theme-color-body: rgba(250, 249, 246, 1);
 
   --theme-transition: all 0.3s ease-in-out;
