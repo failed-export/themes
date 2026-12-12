@@ -11,20 +11,30 @@
 <?php wp_body_open(); ?>
   <?php
   $has_home = false;
+  $has_subpage_header = false;
+  $is_homepage = is_front_page() || is_home();
   if (function_exists('get_field')) {
     $page_modules = get_field('page_modules', get_queried_object_id());
     if (is_array($page_modules)) {
       foreach ($page_modules as $page_module) {
-        if (is_array($page_module) && ($page_module['acf_fc_layout'] ?? '') === 'home') {
+        if (!is_array($page_module)) {
+          continue;
+        }
+
+        $layout = $page_module['acf_fc_layout'] ?? '';
+        if ($layout === 'home') {
           $has_home = true;
           break;
+        }
+        if ($layout === 'header_subpage' && !$is_homepage) {
+          $has_subpage_header = true;
         }
       }
     }
   }
   ?>
 <div id="page" class="site<?php echo $has_home ? ' home-site' : ''; ?>">
-  <?php if (!$has_home) : ?>
+  <?php if (!$has_home && !$has_subpage_header) : ?>
   <header id="masthead" class="site-header">
     <div class="site-branding">
       <?php get_template_part( 'template-parts/components/logo' ); ?>

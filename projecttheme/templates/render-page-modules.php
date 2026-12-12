@@ -13,6 +13,7 @@ while (have_rows('page_modules')) : the_row();
   // Section-Optionen 
   $layout = get_row_layout();
   $is_global_footer = $layout === 'footer';
+  $is_subpage_header = $layout === 'header_subpage';
   $opts = [
     'name'       => $layout,
     'container'  => get_sub_field('container') ?: 'container-lg',
@@ -23,7 +24,7 @@ while (have_rows('page_modules')) : the_row();
   ];
 
   // Öffne Section-Hülle nur, wenn Helper existieren – sonst simple Wrapper
-  if (!$is_global_footer) {
+  if (!$is_global_footer && !$is_subpage_header) {
     if (function_exists('section_open')) {
       section_open($opts);
     } else {
@@ -41,6 +42,12 @@ while (have_rows('page_modules')) : the_row();
       // footer.php renders this layout after the page content.
       break;
 
+    case 'header_subpage':
+      if (!is_front_page() && !is_home()) {
+        get_template_part('template-parts/flex/layout', 'header-subpage');
+      }
+      break;
+
     case 'hero':
       get_template_part('template-parts/flex/layout', 'hero'); break;
 
@@ -55,6 +62,9 @@ while (have_rows('page_modules')) : the_row();
 
     case 'intro':
       get_template_part('template-parts/flex/layout', 'intro'); break;
+
+    case 'info':
+      get_template_part('template-parts/flex/layout', 'info'); break;
 
     case 'text_1col':
       get_template_part('template-parts/flex/layout', 'text-1col'); break;
@@ -105,7 +115,7 @@ while (have_rows('page_modules')) : the_row();
       get_template_part('template-parts/flex/layout', 'reservieren-platz'); break;
   }
 
-  if (!$is_global_footer) {
+  if (!$is_global_footer && !$is_subpage_header) {
     if (function_exists('section_close')) {
       section_close($opts);
     } else {
