@@ -12,6 +12,7 @@ while (have_rows('page_modules')) : the_row();
 
   // Section-Optionen 
   $layout = get_row_layout();
+  $is_global_footer = $layout === 'footer';
   $opts = [
     'name'       => $layout,
     'container'  => get_sub_field('container') ?: 'container-lg',
@@ -22,18 +23,24 @@ while (have_rows('page_modules')) : the_row();
   ];
 
   // Öffne Section-Hülle nur, wenn Helper existieren – sonst simple Wrapper
-  if (function_exists('section_open')) {
-    section_open($opts);
-  } else {
-    $name = $opts['name'];
-    $id   = $opts['id'] ? ' id="'.esc_attr($opts['id']).'"' : '';
-    $cont = $opts['container'];
-    $py   = $opts['padding_y'];
-    echo '<section'.$id.' class="'.$name.' '.$py.'">';
-    if ($cont !== 'none') echo '<div class="'.$cont.'">';
+  if (!$is_global_footer) {
+    if (function_exists('section_open')) {
+      section_open($opts);
+    } else {
+      $name = $opts['name'];
+      $id   = $opts['id'] ? ' id="'.esc_attr($opts['id']).'"' : '';
+      $cont = $opts['container'];
+      $py   = $opts['padding_y'];
+      echo '<section'.$id.' class="'.$name.' '.$py.'">';
+      if ($cont !== 'none') echo '<div class="'.$cont.'">';
+    }
   }
 
   switch (get_row_layout()) {
+    case 'footer':
+      // footer.php renders this layout after the page content.
+      break;
+
     case 'hero':
       get_template_part('template-parts/flex/layout', 'hero'); break;
 
@@ -98,11 +105,13 @@ while (have_rows('page_modules')) : the_row();
       get_template_part('template-parts/flex/layout', 'reservieren-platz'); break;
   }
 
-  if (function_exists('section_close')) {
-    section_close($opts);
-  } else {
-    if ($opts['container'] !== 'none') echo '</div>';
-    echo '</section>';
+  if (!$is_global_footer) {
+    if (function_exists('section_close')) {
+      section_close($opts);
+    } else {
+      if ($opts['container'] !== 'none') echo '</div>';
+      echo '</section>';
+    }
   }
 
 endwhile;
