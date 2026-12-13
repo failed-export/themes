@@ -69,6 +69,9 @@ while (have_rows('page_modules')) : the_row();
     case 'textfield':
       get_template_part('template-parts/flex/layout', 'textfield'); break;
 
+    case 'quote':
+      get_template_part('template-parts/flex/layout', 'quote'); break;
+
     case 'text_1col':
       get_template_part('template-parts/flex/layout', 'text-1col'); break;
 
@@ -98,6 +101,9 @@ while (have_rows('page_modules')) : the_row();
 
     case 'galerie_8er':
       get_template_part('template-parts/flex/layout', 'galerie-8er'); break;
+
+    case 'galerie_4er':
+      get_template_part('template-parts/flex/layout', 'galerie-4er'); break;
 
     case 'tabs':
       get_template_part('template-parts/flex/layout', 'tabs'); break;
