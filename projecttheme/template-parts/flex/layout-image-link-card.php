@@ -1,8 +1,9 @@
 <?php
-$image_id = get_sub_field('image');
-$text     = trim((string) get_sub_field('text'));
-$show_icon = (bool) get_sub_field('show_icon');
-$link      = get_sub_field('link');
+$component_args = isset($args) && is_array($args) ? $args : [];
+$image_id = $component_args['image'] ?? get_sub_field('image');
+$text     = trim((string) ($component_args['text'] ?? get_sub_field('text')));
+$show_icon = (bool) ($component_args['show_icon'] ?? get_sub_field('show_icon'));
+$link      = $component_args['link'] ?? get_sub_field('link');
 $link      = is_array($link) ? $link : [];
 $url       = trim((string) ($link['url'] ?? ''));
 $target    = (string) ($link['target'] ?? '_self');
